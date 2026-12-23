@@ -338,6 +338,11 @@ async function handle(req, res) {
   }
   if (req.method !== 'GET') throw new HttpError(405, 'Hindi puwede ang method na ito.');
   if (p === '/') return home(res, url);
+  if (p === '/privacy') return send(res, 200, view.privacy());
+  if (p === '/ads.txt') {
+    if (!view.ADSENSE) throw new HttpError(404, 'Wala rito ang hinahanap mo.');
+    return send(res, 200, `google.com, ${view.ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`, { 'Content-Type': 'text/plain; charset=utf-8' });
+  }
   if (p === '/style.css' || p === '/app.js' || p === '/admin.js') return serveFile(res, path.join(ROOT, 'public'), p.slice(1));
   const up = /^\/uploads\/([0-9a-f-]{36}\.(?:jpg|png|webp))$/.exec(p);
   if (up) return serveFile(res, UPLOADS, up[1]);
@@ -358,7 +363,11 @@ async function handle(req, res) {
 }
 
 http.createServer((req, res) => {
-  res.setHeader('Content-Security-Policy', "default-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
+  // Kailangan ng AdSense ang mga script, frame at larawan mula sa Google; sa pampublikong page lang, hindi sa admin.
+  const ads = view.ADSENSE && !req.url.startsWith('/admin');
+  res.setHeader('Content-Security-Policy', ads
+    ? "default-src 'self'; script-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; frame-src https:; connect-src 'self' https:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    : "default-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   handle(req, res).catch(e => {

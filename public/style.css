@@ -37,3 +37,4 @@ label{display:grid;gap:.3rem;font-weight:700}label input,label textarea,label se
 .notice{padding:.7rem 1rem;background:var(--tint);border-radius:6px}.bad{color:var(--red)}
 .rows{list-style:none;padding:0;margin:0 0 2rem}.rows li{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:center;padding:.8rem 0;border-top:1px solid var(--line)}
 .rows small{display:block}.rows li>div:first-child{min-width:0;overflow-wrap:anywhere}.acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.foot{max-width:68rem;margin:auto;padding:0 1rem 2rem;font-size:.9rem;opacity:.8}

@@ -21,6 +21,7 @@ Sa Windows PowerShell: `$env:ADMIN_PASSWORD='sariling-mahabang-password'; npm st
 | `DATA_DIR` | Lalagyan ng database, video, at thumbnails; default `data/` |
 | `NODE_ENV=production` | Itakda kapag naka-HTTPS na |
 | `TRUST_PROXY=1` | Itakda lang kung nasa likod ng reverse proxy ng host |
+| `ADSENSE_CLIENT` | Publisher ID ng Google AdSense (`ca-pub-...`). Kapag naka-set, may ads sa mga pampublikong page (wala sa admin) at gumagana ang `/ads.txt`. Kapag wala, walang ads. |
 
 ## Pag-publish
 
@@ -36,6 +37,7 @@ Pumili ng host na sumusuporta sa Node at may **persistent disk**. Ituro ang `DAT
 2. Magdagdag ng Volume na `/data` ang mount path.
 3. Variables: `ADMIN_PASSWORD` (sa Railway lang, huwag sa repo), `DATA_DIR=/data`, `NODE_ENV=production`, `TRUST_PROXY=1`.
 4. Settings, Networking, Generate Domain.
+5. Para sa ads: ikonekta muna ang sariling domain (Settings, Networking, Custom Domain), dahil hindi tumatanggap ang AdSense ng `*.up.railway.app`. Idagdag ang domain sa AdSense, tapos ilagay ang `ADSENSE_CLIENT=ca-pub-...` sa Variables. Kusang magre-redeploy ang Railway.
 
 ## Bersyong Claude artifact
 

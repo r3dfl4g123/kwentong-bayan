@@ -4,14 +4,18 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const time = n => n ? `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}` : '';
 const size = n => n >= 1073741824 ? `${(n / 1073741824).toFixed(1)} GB` : `${Math.floor(n / 1048576)} MB`;
 
+// Google AdSense: naka-off hangga't walang ADSENSE_CLIENT (ca-pub-...) sa environment. Hindi lumalabas sa admin.
+export const ADSENSE = /^ca-pub-\d{10,20}$/.test(process.env.ADSENSE_CLIENT || '') ? process.env.ADSENSE_CLIENT : '';
+const adTags = () => ADSENSE ? `<meta name="google-adsense-account" content="${ADSENSE}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>` : '';
+
 const layout = (title, main, { desc = 'Mga kuwentong-bayan ng Pilipinas na puwedeng panoorin kahit saan.', admin = false } = {}) => `<!doctype html>
 <html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-${admin ? '<meta name="robots" content="noindex">' : ''}<link rel="stylesheet" href="/style.css"><script src="/${admin ? 'admin' : 'app'}.js" defer></script></head>
+${admin ? '<meta name="robots" content="noindex">' : adTags()}<link rel="stylesheet" href="/style.css"><script src="/${admin ? 'admin' : 'app'}.js" defer></script></head>
 <body><header class="top"><a class="brand" href="${admin ? '/admin' : '/'}">Kwentong Bayan${admin ? ' <span>Super Admin</span>' : ''}</a>
 ${admin ? '<a href="/">Tingnan ang site</a>' : ''}</header><div class="banig" aria-hidden="true"></div>
-<main>${main}</main></body></html>`;
+<main>${main}</main>${admin ? '' : '<footer class="foot"><a href="/privacy">Privacy Policy</a></footer>'}</body></html>`;
 
 const cover = s => s.cover
   ? `<img class="cover" src="/uploads/${esc(s.cover)}" alt="" loading="lazy">`
@@ -81,3 +85,11 @@ ${err ? `<p class="notice bad" role="alert">${esc(err)}</p>` : ''}<input type="h
 <div class="bar"><button>I-save</button><a href="/admin">Bumalik</a></div></form>`, { admin: true });
 
 export const error = msg => layout('Kwentong Bayan', `<div class="empty"><h1>${esc(msg)}</h1><p><a href="/">Bumalik sa mga kuwento</a></p></div>`);
+
+export const privacy = () => layout('Privacy Policy · Kwentong Bayan', `<article class="panel"><h1>Privacy Policy</h1>
+<p>Hindi kailangang gumawa ng account para manood. Hindi kami humihingi ng pangalan, email o iba pang personal na impormasyon sa mga manonood.</p>
+<p>Binibilang lang namin kung ilang beses napanood ang bawat video. Walang kasamang impormasyon kung sino ang nanood.</p>
+${ADSENSE ? `<h2>Mga ad</h2>
+<p>Gumagamit ang site na ito ng Google AdSense para magpakita ng mga ad. Gumagamit ang Google at ang mga partner nito ng cookies para magpakita ng mga ad batay sa mga dati mong pagbisita sa site na ito at sa ibang site.</p>
+<p>Puwede mong i-off ang personalized na ad sa <a href="https://adssettings.google.com" rel="noopener">Google Ad Settings</a>. Alamin kung paano ginagamit ng Google ang data sa <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>` : ''}
+<p><a href="/">Bumalik sa mga kuwento</a></p></article>`, { desc: 'Privacy Policy ng Kwentong Bayan.' });
