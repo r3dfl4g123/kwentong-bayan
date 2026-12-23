@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fil"><head><meta charset="utf-8"><title>Kwentong Bayan</title>
+<meta name="claude:search" content="Kwentong Bayan is a Filipino folk tale library and reading app. Readers search and filter stories by kind, such as alamat, pabula and epiko, and read them with adjustable text size. The owner has a super admin area to upload text or Word files, edit, publish and delete stories. It opens with an illustrated turtle and monkey by a river at sunset.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Literata:opsz@7..72&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10211f);--ink:light-dark(#17302d,#eaf3f0);--soft:light-dark(#536966,#a4bab6);--line:light-dark(#d3dedb,#2d4643);--tint:light-dark(#fff1d6,#1b332f);--main:light-dark(#0b625b,#86d8cb);--on:light-dark(#fff,#0b2421);--red:light-dark(#b0302a,#ffa198)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}a{color:var(--main)}p{margin:0}
+:focus-visible{outline:3px solid #e2572f;outline-offset:2px}
+.w{padding-inline:max(16px,calc((100% - 1180px)/2))}
+header{background:#0b625b;color:#fff;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-block:8px}
+header>a{color:#fff;text-decoration:none;font-weight:700;font-size:24px;margin-right:auto}
+header button{background:#ffc247;color:#17302d}
+button{font:inherit;font-weight:700;min-height:44px;padding:6px 18px;border:0;border-radius:8px;background:var(--main);color:var(--on);cursor:pointer}
+button:disabled{opacity:.55}button.t{background:none;color:var(--main);padding:6px 8px;text-decoration:underline}button.d{color:var(--red)}
+input,select,textarea{font:inherit;width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
+.hero{position:relative;background:#f9a04a;color:#3b1712;overflow:hidden}.hero svg{display:block;width:100%;height:clamp(300px,42vw,470px)}
+.hero h1{position:absolute;top:clamp(20px,4vw,52px);left:max(16px,calc((100% - 1180px)/2));max-width:11em;font-size:clamp(32px,4.6vw,52px)}
+@media(max-width:640px){.hero h1{position:static;padding:20px 16px 0}.hero svg{height:300px}.L{transform:translateX(185px)}.R{transform:translateX(-250px)}}
+.find{padding-block:20px 0}.find input{max-width:520px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;padding-block:8px;margin-bottom:24px}nav button{background:none;color:var(--soft);padding:6px 0;border-radius:0;border-bottom:3px solid transparent}nav button[aria-pressed=true]{color:var(--ink);border-color:#e2572f}
+ul{list-style:none;margin:0;padding:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 22px;padding-bottom:64px}
+.card{color:inherit;text-decoration:none;display:block}.card svg{display:block;width:100%;border-radius:10px}.card h3{font-size:22px;margin:12px 0 2px}.card:hover h3{text-decoration:underline}
+small,.m{color:var(--soft);font-size:15px}.empty{padding-block:28px 72px;max-width:34em}
+article{max-width:680px;margin:auto;padding:28px 16px 72px}article h1{font-size:clamp(32px,6vw,48px);margin:12px 0 8px}
+.sz{display:flex;gap:8px;margin:16px 0}.sz button{background:var(--tint);color:var(--ink)}
+#text{font:400 var(--fs,20px)/1.75 Literata,Georgia,serif;overflow-wrap:anywhere}#text p{margin:0 0 1.1em;white-space:pre-line}
+#admin{padding-block:28px 72px}.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.sp{justify-content:space-between}
+.up{background:var(--tint);padding:18px;border-radius:10px;margin:18px 0;display:grid;gap:10px}
+#list li{border-top:1px solid var(--line);padding:12px 0}#list b{display:block;font-size:19px;overflow-wrap:anywhere}
+form{display:grid;gap:14px;max-width:760px}label{display:grid;gap:4px;font-weight:700}label>*{font-weight:500}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}#msg{position:sticky;bottom:0;background:var(--bg);padding-block:8px;font-weight:700}#msg:empty{display:none}
+</style></head><body>
+<header class="w"><a href="#simula">Kwentong Bayan</a><button id="goAdmin" hidden>Super admin</button></header>
+<main>
+<section id="home">
+<div class="hero"><h1>Halika, may ikukuwento ako.</h1>
+<svg viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Si Pagong sa pampang at si Matsing sa punong saging, habang lumulubog ang araw">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9a04a"/><stop offset="1" stop-color="#ffd987"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7b45c"/><stop offset=".5" stop-color="#2b9188"/><stop offset="1" stop-color="#0b625b"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1200v470H0z"/><circle cx="600" cy="245" r="78" fill="#fff0bd"/>
+<path fill="#e98a55" d="M0 290Q150 170 300 270T620 270T900 220T1200 270V340H0z"/><path fill="#b9553f" d="M0 310Q200 235 420 305T820 290T1200 300V350H0z"/>
+<path fill="url(#riv)" d="M0 322h1200v148H0z"/><g stroke="#fff0bd" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M540 340h120M565 358h75M520 378h90M600 398h66"/></g>
+<g class="R"><path fill="#174a35" d="M700 470Q760 375 930 372T1200 350V470z"/><path fill="#26663f" d="M735 470Q800 396 950 392T1200 372V470z"/>
+<path fill="#7d9a45" d="M868 392Q884 270 872 165h34Q914 280 916 392z"/><path fill="#5b7a35" d="M897 165h9q8 115 10 227h-19q4-120 0-227z"/>
+<g fill="#2f8a4a"><path d="M888 172Q800 70 690 118Q770 200 888 172z"/><path d="M888 172Q850 50 760 30Q770 140 888 172z"/><path d="M890 172Q990 60 1100 122Q1010 205 890 172z"/></g><g fill="#1c6338"><path d="M888 172Q780 170 720 250Q830 260 888 172z"/><path d="M890 172Q1010 180 1050 268Q930 262 890 172z"/><path d="M888 172Q890 50 970 22Q995 120 888 172z"/></g>
+<g fill="none" stroke="#ffd23f" stroke-width="13" stroke-linecap="round"><path d="M850 205q-20 18-14 40M866 212q-14 20-6 40M840 240q-14 16-6 36M860 248q-8 18 2 34"/></g>
+<g><path d="M962 300q62 10 52 62q-6 26-28 14" fill="none" stroke="#5a2d20" stroke-width="10" stroke-linecap="round"/><path d="M912 262q-22-12-32-34M920 312q-26 4-36 20" stroke="#5a2d20" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="938" cy="288" rx="31" ry="42" fill="#6d3827"/><circle cx="930" cy="228" r="31" fill="#6d3827"/><circle cx="962" cy="222" r="11" fill="#5a2d20"/><path d="M906 224q2-18 20-14q20-3 22 15q0 27-22 27q-20-1-20-28z" fill="#f2bd8a"/><circle cx="917" cy="224" r="4"/><circle cx="935" cy="224" r="4"/><path d="M916 238q9 8 19 0" fill="none" stroke="#3b1712" stroke-width="3" stroke-linecap="round"/></g></g>
+<g class="L"><path fill="#174a35" d="M0 470V400Q190 372 330 408T520 470z"/><path fill="#26663f" d="M0 470V416Q180 392 310 424T480 470z"/>
+<g><path fill="#4f8f55" d="M150 418h36v28h-36zM252 418h36v28h-36z"/><path fill="#5fa564" d="M288 398q14-52 48-50q32 4 28 31q-4 24-36 25q-14 20-40 18z"/><path fill="#8a4b25" d="M124 422q8-88 92-88t92 88z"/><path fill="#b56a33" d="M136 410q10-70 80-70q-52 16-58 76z"/><g fill="none" stroke="#5e2f17" stroke-width="5"><path d="M180 420l12-42 24-18 28 18 10 42M216 360v-26M192 378l-36-14M244 378l36-16"/></g><circle cx="344" cy="369" r="4.500"/><path d="M344 386q9 2 15-6" fill="none" stroke="#17302d" stroke-width="3" stroke-linecap="round"/></g></g>
+</svg></div>
+<div class="w"><div class="find"><input id="q" type="search" placeholder="Maghanap ng pamagat, tauhan, o lugar" aria-label="Maghanap ng kuwento"></div><nav id="cats" aria-label="Uri ng kuwento"></nav><ul class="grid" id="grid"></ul><p class="empty" id="empty">Binubuksan ang mga kuwento…</p></div>
+</section>
+<article id="read" hidden><a href="#simula">Lahat ng kuwento</a><h1 id="rt"></h1><p class="m" id="rm"></p><div class="sz"><button id="less" aria-label="Liitan ang letra">A−</button><button id="more" aria-label="Lakihan ang letra">A+</button></div><div id="text"></div><p class="m" id="rs"></p></article>
+<section id="admin" class="w" hidden>
+<div id="dash"><div class="row sp"><h1>Super admin</h1><button id="new">Magdagdag ng kuwento</button></div>
+<div class="up"><label>Mag-upload ng mga kuwento (.txt o Word .docx)<input id="files" type="file" accept=".txt,.docx" multiple></label><p class="m">Puwedeng marami nang sabay. Pamagat sa unang linya, kuwento sa ibaba. Papasok ang mga ito bilang draft.</p></div>
+<p class="m" id="count"></p><ul id="list"></ul></div>
+<form id="ed" hidden><h1 id="eh"></h1><label>Pamagat<input id="title" maxlength="160" required></label>
+<div class="two"><label>Uri<select id="category"></select></label><label>Rehiyon o lugar<input id="region" maxlength="80"></label></div>
+<label>Kuwento<textarea id="body" rows="16" maxlength="200000" required></textarea></label><p class="m">Mag-iwan ng blangkong linya sa pagitan ng mga talata.</p>
+<label>Pinagmulan o may-akda<input id="source" maxlength="300"></label>
+<div class="row"><button id="pub">Ilathala</button><button id="draft" value="draft">I-save bilang draft</button><button type="button" class="t" id="cancel">Kanselahin</button></div></form>
+<p id="msg" role="status"></p></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),CATS=['Kuwentong-bayan','Alamat','Pabula','Epiko','Mito','Kababalaghan'];
+const COL=[['#0b625b','#ffc247'],['#8b2f56','#ffb59a'],['#2f7a46','#d9e67a'],['#b0392a','#ffc247'],['#2a5794','#a9dcf0'],['#4a3a78','#c9b5f2']];
+const ART=['M150 40l70 60v60H80v-60zM65 100l85-72 85 72z','M150 20q62 62 30 140h-60q-32-78 30-140z','M60 150q0-86 90-86t90 86zM236 120q8-40 40-34q22 26-12 46z','M144 20h12l12 100h-36zM110 120h80v14h-80zM142 134h16v36h-16z','M150 36a60 60 0 1 0 60 76a50 50 0 1 1-60-76z','M90 170V90q0-60 60-60t60 60v80l-20-18-20 18-20-18-20 18-20-18zM125 82h14v20h-14zM161 82h14v20h-14z'];
+let db,owner=false,stories=new Map,drafts=new Map,loaded=false,failed='',cat='',edit=null,fs=20,busy=false,del='';
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const mins=b=>Math.max(1,Math.round(b.split(/\s+/).length/180));
+const info=s=>[s.category,s.region,mins(s.body)+' min basahin'].filter(Boolean).join(' · ');
+const say=t=>{$('msg').textContent=t};
+const clean=(d)=>{const s={};for(const k of['title','category','region','body','source'])s[k]=String(d?.[k]??'');s.at=Number(d?.at)||0;if(!CATS.includes(s.category))s.category=CATS[0];return s};
+const art=c=>{const i=CATS.indexOf(c),d=el('div');d.innerHTML=`<svg viewBox="0 0 300 190" aria-hidden="true"><path fill="${COL[i][0]}" d="M0 0h300v190H0z"/><path fill="${COL[i][1]}" fill-rule="evenodd" d="${ART[i]}"/><path fill="${COL[i][1]}" opacity=".35" d="M0 172h300v18H0z"/></svg>`;return d.firstChild};
+const sorted=m=>[...m].sort((a,b)=>b[1].at-a[1].at);
+function home(){
+ $('cats').replaceChildren(...['',...CATS].map(c=>{const b=el('button',{textContent:c||'Lahat',onclick(){cat=c;home();$('cats').children[CATS.indexOf(c)+1].focus()}});b.setAttribute('aria-pressed',c===cat);return b}));
+ const q=$('q').value.trim().toLowerCase();
+ const hit=sorted(stories).filter(([,s])=>(!cat||s.category===cat)&&(!q||(s.title+' '+s.region+' '+s.body).toLowerCase().includes(q)));
+ $('grid').replaceChildren(...hit.map(([id,s])=>el('li',{},el('a',{className:'card',href:'#k-'+id},art(s.category),el('h3',{textContent:s.title}),el('small',{textContent:info(s)})))));
+ $('empty').hidden=hit.length>0;
+ $('empty').textContent=failed||(!loaded?'Binubuksan ang mga kuwento…':q||cat?'Walang tumugma. Sumubok ng ibang salita o uri.':'Wala pang nakalathalang kuwento.');
+}
+function admin(){
+ $('dash').hidden=!!edit;$('ed').hidden=!edit;
+ $('count').textContent=`${stories.size} nakalathala, ${drafts.size} draft`;
+ const all=[...sorted(new Map([...drafts].filter(([id])=>!stories.has(id)))).map(x=>[...x,false]),...sorted(stories).map(x=>[...x,true])];
+ $('list').replaceChildren(...all.map(([id,s,pub])=>{
+  const b=(t,f,c='t')=>el('button',{className:c,textContent:t,disabled:busy,onclick:f});
+  const acts=del===id?[el('span',{textContent:'Burahin nang tuluyan?'}),b('Oo, burahin',()=>run(async()=>{await db.doc('stories/'+id).delete();await db.doc('drafts/'+id).delete();del=''},'Nabura ang kuwento.'),'t d'),b('Huwag',()=>{del='';admin()})]
+   :[b('I-edit',()=>open(id,s)),b(pub?'Gawing draft':'Ilathala',()=>run(()=>put(id,s,!pub),pub?'Draft na ulit ang kuwento.':'Nakalathala na ang kuwento.')),b('Burahin',()=>{del=id;admin()},'t d')];
+  return el('li',{className:'row sp'},el('div',{},el('b',{textContent:s.title}),el('small',{textContent:(pub?'Nakalathala · ':'Draft · ')+info(s)})),el('div',{className:'row'},...acts))}));
+}
+async function put(id,s,pub){await db.doc((pub?'stories/':'drafts/')+id).set({...s});await db.doc((pub?'drafts/':'stories/')+id).delete()}
+async function run(f,ok){if(busy)return false;busy=true;for(const i of['pub','draft','files'])$(i).disabled=true;say('Sine-save…');let good=false;
+ try{await f();say(ok);good=true}catch(e){say(e?.say||'Hindi na-save. Suriin ang internet at subukan ulit.');console.error(e)}
+ busy=false;for(const i of['pub','draft','files'])$(i).disabled=false;admin();return good}
+const F=['title','category','region','body','source'];
+function open(id,s){edit={id,at:s?.at||0};for(const k of F)$(k).value=s?.[k]??(k==='category'?CATS[0]:'');$('eh').textContent=s?'I-edit ang kuwento':'Bagong kuwento';say('');admin();scrollTo(0,0)}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function route(){
+ const h=location.hash.slice(1),id=h.startsWith('k-')?h.slice(2):'',s=stories.get(id),a=h==='admin'&&owner;
+ $('read').hidden=!id;$('admin').hidden=!a;$('home').hidden=!!id||a;
+ if(id){$('rt').textContent=s?s.title:failed||(loaded?'Wala na ang kuwentong ito.':'Binubuksan…');$('rm').textContent=s?info(s):'';$('rs').textContent=s?.source?'Pinagmulan: '+s.source:'';
+  $('text').replaceChildren(...(s?s.body.split(/\n\s*\n/).map(p=>el('p',{textContent:p.trim()})):[]))}
+ else if(a)admin();else home();
+}
+function size(n){fs=Math.min(30,Math.max(16,fs+n));document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem('kb-laki',fs)}catch{}}
+try{fs=Number(localStorage.getItem('kb-laki'))||20}catch{}size(0);
+$('less').onclick=()=>size(-2);$('more').onclick=()=>size(2);$('q').oninput=home;
+$('goAdmin').onclick=()=>{location.hash='admin'};
+$('new').onclick=()=>open(newId());$('cancel').onclick=()=>{edit=null;say('');admin()};
+$('category').append(...CATS.map(c=>el('option',{textContent:c})));
+$('ed').onsubmit=async e=>{e.preventDefault();const s={at:edit.at||Date.now()};for(const k of F)s[k]=$(k).value.trim();
+ if(!s.title||!s.body)return say('Kailangan ang pamagat at kuwento.');
+ const pub=e.submitter?.id!=='draft',id=edit.id;if(await run(()=>put(id,s,pub),pub?'Nakalathala na ang kuwento.':'Na-save bilang draft.')){edit=null;admin()}};
+let lib;const word=()=>lib??=new Promise((ok,no)=>{const s=el('script',{src:'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',onload:ok,onerror(){lib=null;no({say:'Hindi mabuksan ang Word reader. Subukan ang .txt.'})}});document.head.append(s)});
+$('files').onchange=async()=>{const fs=[...$('files').files];if(!fs.length)return;
+ await run(async()=>{const out=[];for(const f of fs){let t;
+  if(/\.docx$/i.test(f.name)){await word();try{t=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}catch{throw{say:`Hindi mabasa ang ${f.name}. Walang na-upload.`}}}
+  else if(/\.txt$/i.test(f.name)){try{t=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())}catch{throw{say:`I-save muna bilang UTF-8 ang ${f.name}. Walang na-upload.`}}}
+  else throw{say:`Hindi .txt o .docx ang ${f.name}. Walang na-upload.`};
+  const [a,...r]=t.replace(/\r\n?/g,'\n').trim().split('\n'),body=r.join('\n').trim(),title=a.trim();
+  if(!title||!body)throw{say:`Kulang ang ${f.name}: pamagat sa unang linya, kuwento sa ibaba. Walang na-upload.`};
+  if(title.length>160)throw{say:`Masyadong mahaba ang unang linya ng ${f.name}. Pamagat lang dapat ito. Walang na-upload.`};
+  if(body.length>200000)throw{say:`Masyadong mahaba ang ${f.name}. Hatiin sa mga kabanata. Walang na-upload.`};
+  out.push({title,body,category:CATS[0],region:'',source:'',at:Date.now()+out.length})}
+  let n=0;try{for(const s of out){await db.doc('drafts/'+newId()).set(s);n++}}catch(e){console.error(e);throw{say:`${n} sa ${out.length} lang ang na-save. Tingnan ang listahan bago mag-upload ulit.`}}
+ },'Na-upload bilang draft. Suriin, tapos ilathala.');$('files').value=''};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+const start=d=>{if(d?.edit){edit=d.edit;for(const k of F)$(k).value=d.v[k];$('eh').textContent='Ituloy ang kuwento'}route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({edit,v:Object.fromEntries(F.map(k=>[k,$(k).value]))}));
+hot?.ready?hot.ready(start):start();
+const fail=t=>{if(!loaded){failed=t;route()}};
+const timer=setTimeout(()=>fail('Hindi pa mabuksan ang mga kuwento. Mag-sign in sa Claude at i-refresh ang page.'),10000);
+const watch=(name,map,done)=>db.collection(name).onSnapshot(s=>{map.clear();for(const d of s.docs)map.set(d.id,clean(d.data()));done?.();route()},e=>{console.error(e);clearTimeout(timer);fail('Hindi mabuksan ang mga kuwento. I-refresh ang page.')});
+(async()=>{const use=n=>window.claude?.use?.(n)??null;
+ db=await use('db');if(!db){clearTimeout(timer);return fail('Mag-sign in sa Claude para mabasa ang mga kuwento.')}
+ watch('stories',stories,()=>{loaded=true;failed='';clearTimeout(timer)});
+ const user=await use('user');owner=(await user?.isOwner())??false;$('goAdmin').hidden=!owner;
+ if(owner)watch('drafts',drafts);route();
+})().catch(e=>{console.error(e);clearTimeout(timer);fail('Hindi mabuksan ang mga kuwento. I-refresh ang page.')});
+}</script></body></html>
