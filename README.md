@@ -1,6 +1,6 @@
 # Kwentong Bayan
 
-Web app para sa pagbabasa ng mga kuwentong-bayan, may super admin para sa pag-upload. Walang kailangang i-install maliban sa Node.js 22.13 pataas.
+Web app para sa panonood ng mga video ng kuwentong-bayan, may super admin para sa pag-upload. Galing sa filename ang title, at sa video ang thumbnail. Walang kailangang i-install maliban sa Node.js 22.13 pataas.
 
 ## Patakbuhin
 
@@ -17,7 +17,8 @@ Sa Windows PowerShell: `$env:ADMIN_PASSWORD='sariling-mahabang-password'; npm st
 |---|---|
 | `ADMIN_PASSWORD` | Kailangan, 10 characters pataas |
 | `PORT` | Default 3000 |
-| `DATA_DIR` | Lalagyan ng database at covers; default `data/` |
+| `MAX_VIDEO_MB` | Pinakamalaking video; default 500 |
+| `DATA_DIR` | Lalagyan ng database, video, at thumbnails; default `data/` |
 | `NODE_ENV=production` | Itakda kapag naka-HTTPS na |
 | `TRUST_PROXY=1` | Itakda lang kung nasa likod ng reverse proxy ng host |
 

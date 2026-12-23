@@ -19,14 +19,14 @@ button.plain{background:none;color:var(--main);padding:.5rem;font-weight:400;tex
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:2rem 1.5rem}
 .card{display:block;color:inherit;text-decoration:none}.card:hover h3{text-decoration:underline}
 .card h3{margin-top:.8rem;font-size:1.2rem}.card p{margin:.35rem 0;color:var(--soft)}small,.meta{color:var(--soft);font-size:.9rem}
-.cover{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
 .weave{--a:#0b5c57;--b:#f5b52e;background:repeating-conic-gradient(from 45deg,var(--a) 0 25%,var(--b) 0 50%) 0 0/48px 48px}
 .w1{--a:#7a2e5d;--b:#f2a48b}.w2{--a:#2f6b34;--b:#c9dc74}.w3{--a:#a2322a;--b:#f5b52e}.w4{--a:#27477f;--b:#9bd0e6}.w5{--a:#251f3f;--b:#7b67b5}
 .empty{padding:3rem 0;color:var(--soft)}.empty h1{color:var(--ink)}
 .pager{display:flex;gap:1.5rem;justify-content:center;padding-top:2.5rem}
-.reader{max-width:42rem;margin:auto;padding-top:3rem}.reader h1{font-size:clamp(1.9rem,5vw,2.8rem)}
-.size{display:flex;gap:.5rem;margin:1rem 0}.size button{background:var(--tint);color:var(--ink)}
-.body{font:1.2rem/1.75 Georgia,serif;overflow-wrap:anywhere}.body.s0{font-size:1.05rem}.body.s2{font-size:1.4rem}.body.s3{font-size:1.65rem}
+.watch{max-width:58rem;margin:auto;padding-top:1.5rem}.watch h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:1rem}
+.watch video{display:block;width:100%;max-height:78vh;background:#000;border-radius:6px}.about{white-space:pre-line;max-width:42rem;overflow-wrap:anywhere}
+.top-gap{margin-top:2rem}#progress{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}#progress:empty{display:none}#progress progress{display:block;width:100%;height:.7rem;accent-color:var(--main)}
 .more{border-top:1px solid var(--line);margin-top:3rem;padding-top:2rem}.more h2{margin-bottom:1.25rem}
 .panel{display:grid;gap:1rem;max-width:46rem;margin:2rem auto}.panel .meta{margin:0}.narrow{max-width:22rem}
 label{display:grid;gap:.3rem;font-weight:700}label input,label textarea,label select{font-weight:400}
